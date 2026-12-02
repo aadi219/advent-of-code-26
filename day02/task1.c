@@ -1,18 +1,18 @@
 #include <stdio.h>
 
+char SEQ[] = {'r', 'o', 'y', 'g', 'b', 'v'};
+size_t SEQLEN = 6;
+
 int dist_to_next(char curr, char next)
 {
-    char seq[] = {'r', 'o', 'y', 'g', 'b', 'v'};
-    int size = sizeof(seq) / sizeof(seq[0]);
-
     int curr_idx = -1, next_idx = -1;
-    for (int i = 0; i < size; i++)
+    for (int i = 0; i < SEQLEN; i++)
     {
-        if (seq[i] == curr)
+        if (SEQ[i] == curr)
         {
             curr_idx = i;
         }
-        if (seq[i] == next)
+        if (SEQ[i] == next)
         {
             next_idx = i;
         }
@@ -71,7 +71,7 @@ void test()
 
 int main()
 {
-    char input_file[] = "./input.txt";
+    char input_file[] = "./input/input.txt";
     int result = run_on_file(input_file);
     printf("total distance: %d", result);
     printf("\n");
