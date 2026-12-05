@@ -27,3 +27,16 @@ thing i came up with.
 - for each char that has an occurrence, total distance += (`count - 1`) * 6 + distance from prev encountered char in the priority order. finally add `r` + first found char
 in priority input to account for first movement.
 - formula seems sound but again, probably a more elegant way to write it
+
+
+## day-03
+
+### task-01
+- grid dims not given, need to evaluate it while iterating through the input
+- solution would be quite trivial and inefficient if I just store the entire grid in a 2D dynamic array/linked list so don't want to do that
+- ended up just going with a big enough array, don't even have to store the entire grid
+- only the positions of the `#`s matter so purpose of the array is to store `#` locations
+- from each found `#` search for squares of viable side lengths which do not overflow the grid dims, only need to look forwards and downwards
+- simple transforms to transform into grid coords and back to linear, use grid coords to get possible corner locations for each size
+- if i had stored the entire grid in memory, i could've just indexed into each coordinate but since i only have the `#` locations in a sorted array
+i can binary search in the slice starting from the current index to the maximum index it could be for a square of the side length being checked (the linear coord of the bottom right corner) assuming every single cell was a `#`. if any binary search fails, no square.
